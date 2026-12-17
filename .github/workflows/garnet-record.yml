@@ -45,6 +45,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      - name: Check external HTTPS reachability
+        run: curl --fail --silent --show-error --connect-timeout 10 --max-time 30 --output /dev/null https://example.com/
+
       - name: Build
         run: pnpm run build
 
