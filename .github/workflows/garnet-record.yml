@@ -2,7 +2,7 @@ name: Garnet Runtime Visibility
 
 on:
   push:
-    branches: ['canary']
+    branches: ["canary","baseline-control"]
   pull_request:
 
 permissions: {}
@@ -53,7 +53,7 @@ jobs:
         run: |
           suite=test/unit/image-optimizer/transform.test.ts
           # The fork's older default branch predates the transform suite.
-          if [[ "${GITHUB_BASE_REF:-$GITHUB_REF_NAME}" == canary && ! -f "$suite" ]]; then
+          if [[ ( "${GITHUB_BASE_REF:-$GITHUB_REF_NAME}" == canary || "${GITHUB_BASE_REF:-$GITHUB_REF_NAME}" == baseline-control ) && ! -f "$suite" ]]; then
             suite=test/unit/image-optimizer/extract-etag.test.ts
           fi
           pnpm exec jest --runInBand --runTestsByPath "$suite"
